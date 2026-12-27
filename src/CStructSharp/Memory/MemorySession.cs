@@ -45,14 +45,24 @@ using CStructSharp.Values;
 /// </remarks>
 public sealed partial class MemorySession
 {
-    /// <summary>The number of distinct paths whose steps <see cref="Steps"/> keeps; later paths are split on every use.</summary>
-    private const int StepCacheCapacity = 256;
+    /// <summary>The number of distinct paths whose steps <see cref="Steps"/> keeps before it starts again with an empty set.</summary>
+    internal const int StepCacheCapacity = 1024;
 
     /// <summary>
-    ///     The steps of the paths resolved so far, by exact path text: paths are usually repeated literals, so a resolution
+    ///     The steps of the paths resolved lately, by exact path text: paths are usually repeated literals, so a resolution
     ///     reuses their steps instead of splitting the path again. Bounded so generated paths cannot grow it without limit.
     /// </summary>
-    private static readonly ConcurrentDictionary<string, PathStep[]> StepCache = new(StringComparer.Ordinal);
+    /// <remarks>
+    ///     A full set is replaced by an empty one. If it only refused new paths, the first ones of the process would keep
+    ///     their places for good, and every path met later would be split again on each use.
+    /// </remarks>
+    private static ConcurrentDictionary<string, PathStep[]> stepCache = new(StringComparer.Ordinal);
+
+    /// <summary>
+    ///     The number of paths added to <see cref="stepCache"/>, because counting a concurrent dictionary locks all of it.
+    ///     Threads that add at the moment the set is replaced can make it slightly wrong, which only moves the next replacement.
+    /// </summary>
+    private static int stepCacheCount;
 
     private readonly Func<PointerRequest, MemoryAccessContext, MemoryRegion> resolver;
 
@@ -386,7 +396,8 @@ public sealed partial class MemorySession
     /// <exception cref="CStructPathException">The path is malformed.</exception>
     internal static PathStep[] Steps(string path)
     {
-        if (StepCache.TryGetValue(path, out PathStep[]? cached))
+        ConcurrentDictionary<string, PathStep[]> cache = Volatile.Read(ref stepCache);
+        if (cache.TryGetValue(path, out PathStep[]? cached))
         {
             return cached;
         }
@@ -415,9 +426,10 @@ public sealed partial class MemorySession
             }
         }
 
-        if (StepCache.Count < StepCacheCapacity)
+        if (cache.TryAdd(path, steps) && Interlocked.Increment(ref stepCacheCount) >= StepCacheCapacity)
         {
-            StepCache.TryAdd(path, steps);
+            Volatile.Write(ref stepCache, new ConcurrentDictionary<string, PathStep[]>(StringComparer.Ordinal));
+            Volatile.Write(ref stepCacheCount, 0);
         }
 
         return steps;

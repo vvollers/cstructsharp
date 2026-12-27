@@ -6,6 +6,27 @@ Related changes are consolidated; routine formatting and benchmark bookkeeping a
 headings in this order and omits the empty ones: *Breaking changes* (each with its
 migration), *Added*, *Changed*, *Fixed*, *Performance*, and *Documentation and tooling*.
 
+## Unreleased
+
+### Changed
+
+- The browser and npm packages are built with .NET 10.0.16, which fixes two high-severity denial-of-service
+  vulnerabilities (CVE-2026-128145 and CVE-2026-136570). The release build now names SDK 10.0.405.
+
+### Performance
+
+- Memory sessions keep reading quickly after a process has used many different paths. The parsed paths are shared by
+  the whole process, and once 256 of them were stored, each new path was parsed again on every use and paid for counting
+  the full set. Now up to 1,024 are kept and a full set starts again. In a process that has used 512 paths, 64 member
+  reads by name take 84 µs instead of 1,172 µs, and a read of one member of a small record takes 0.07 µs instead of 17 µs.
+
+### Documentation and tooling
+
+- Update build, test, documentation, benchmark and app dependencies, including Roslynator 5.1.0, Stryker.NET 5.2.0,
+  docfx 2.82.0, MessagePack 4.1.2 (benchmarks only), Vite 8.4.4, Vue 3.5.48, Monaco 0.58.0, `file-type` 22.4.0,
+  Playwright 1.66.1, cspell 10.7.0, `actions/setup-node` 7.2.0 and `actions/upload-pages-artifact` 5.0.1. The test
+  projects use `System.Text.Json` 10.0.16, because the copy that MSTest brings has the vulnerabilities named above.
+
 ## 0.19.0 — 2026-11-16
 
 ### Breaking changes

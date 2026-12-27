@@ -44,6 +44,31 @@ public class MemoryPathAndCodecTests
         StringAssert.Contains(element.Message, "Cannot traverse '[0]' through 's'");
     }
 
+    /// <summary>
+    ///     The steps of a path are shared between its uses, also for paths first met after many others: a process that
+    ///     has used more paths than are kept still splits a repeated one only once more. Other tests use the same set at
+    ///     the same time and can empty it between two uses, so one shared use out of several is enough.
+    /// </summary>
+    [TestMethod]
+    public void Paths_AreStillSharedAfterMoreThanAreKept()
+    {
+        for (int index = 0; index <= MemorySession.StepCacheCapacity; index++)
+        {
+            _ = MemorySession.Steps($"generated{index}.member[{index}]");
+        }
+
+        bool shared = false;
+        for (int attempt = 0; attempt < 10 && !shared; attempt++)
+        {
+            shared = ReferenceEquals(MemorySession.Steps("met.later[3]"), MemorySession.Steps("met.later[3]"));
+        }
+
+        Assert.IsTrue(shared);
+        MemorySession.PathStep[] steps = MemorySession.Steps("met.later[3]");
+        CollectionAssert.AreEqual(new[] { "met", "later", null, }, steps.Select(step => step.Member).ToArray());
+        Assert.AreEqual(3, steps[2].Index);
+    }
+
     /// <summary>A member name that is not an identifier fails schema loading; identifiers, including non-ASCII letters, load.</summary>
     [TestMethod]
     public void Schema_RejectsMemberNamesNoPathCanSpell()
