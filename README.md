@@ -361,44 +361,44 @@ reproduction commands, and the separate comparison against 0.11.1, including unc
 
 <!-- comparison-benchmarks:start -->
 
-Measured on AMD Ryzen 9 9950X, Windows 11, .NET 10.0.15, with BenchmarkDotNet 0.15.8 (`default` job) on 2026-11-16. Times are medians for one record; each table lists the fastest deserializer first.
+Measured on AMD Ryzen 9 9950X, Windows 11, .NET 10.0.16, with BenchmarkDotNet 0.15.8 (`default` job) on 2026-12-27. Times are medians for one record; each table lists the fastest deserializer first.
 
 **Same bytes: the 79-byte C layout**
 
 | Approach                                                                      | Deserialize | Allocated | Serialize | Allocated |
 | ----------------------------------------------------------------------------- | ----------: | --------: | --------: | --------: |
-| .NET `MemoryMarshal.Read` / `Write`                                           |      7.5 ns |       0 B |    0.2 ns |       0 B |
+| .NET `MemoryMarshal.Read` / `Write`                                           |      7.2 ns |       0 B |    0.2 ns |       0 B |
 | CStructSharp generated view                                                   |      8.5 ns |       0 B |         — |         — |
-| Hand-written `BinaryPrimitives`                                               |     17.8 ns |     248 B |    5.4 ns |       0 B |
-| CStructSharp generated `Parse` / `Serialize`                                  |     18.6 ns |     184 B |    8.8 ns |       0 B |
-| CStructSharp runtime view (`CreateView` + accessors)                          |     29.6 ns |       0 B |         — |         — |
-| CStructSharp runtime `ReadValue<T>` / `Serialize` (layout-bound mapped class) |     32.9 ns |     248 B |   20.9 ns |       0 B |
-| .NET `BinaryReader` / `BinaryWriter`                                          |     39.3 ns |     248 B |   40.2 ns |       0 B |
-| .NET `Marshal.PtrToStructure` / `StructureToPtr`                              |     53.3 ns |     128 B |   30.4 ns |      72 B |
-| CStructSharp runtime `Parse` + accessors                                      |      135 ns |     672 B |         — |         — |
-| Kaitai Struct 0.11.0                                                          |      152 ns |   1,040 B |         — |         — |
-| CStructSharp runtime `Parse` / `Serialize` (`StructValue`, path strings)      |      363 ns |     672 B |   55.4 ns |       0 B |
+| CStructSharp generated `Parse` / `Serialize`                                  |     16.7 ns |     184 B |    9.1 ns |       0 B |
+| Hand-written `BinaryPrimitives`                                               |     17.2 ns |     248 B |    5.7 ns |       0 B |
+| CStructSharp runtime view (`CreateView` + accessors)                          |     28.6 ns |       0 B |         — |         — |
+| CStructSharp runtime `ReadValue<T>` / `Serialize` (layout-bound mapped class) |     33.3 ns |     248 B |   21.2 ns |       0 B |
+| .NET `BinaryReader` / `BinaryWriter`                                          |     39.9 ns |     248 B |   42.1 ns |       0 B |
+| .NET `Marshal.PtrToStructure` / `StructureToPtr`                              |     54.4 ns |     128 B |   30.7 ns |      72 B |
+| CStructSharp runtime `Parse` + accessors                                      |      125 ns |     672 B |         — |         — |
+| Kaitai Struct 0.11.0                                                          |      128 ns |   1,040 B |         — |         — |
+| CStructSharp runtime `Parse` / `Serialize` (`StructValue`, path strings)      |      326 ns |     672 B |   58.1 ns |       0 B |
 
 **Same record, each library's own format**
 
 | Library                                      | Format           |  Size | Deserialize | Allocated | Serialize | Allocated |
 | -------------------------------------------- | ---------------- | ----: | ----------: | --------: | --------: | --------: |
-| CStructSharp generated `Parse` / `Serialize` | C layout         |  79 B |     18.6 ns |     184 B |    8.8 ns |       0 B |
-| FlatSharp 7.9.0 (lazy)                       | FlatBuffers      | 116 B |     31.4 ns |     240 B |   47.0 ns |       0 B |
-| MemoryPack 1.22.0                            | MemoryPack       |  86 B |     34.5 ns |     248 B |   18.5 ns |       0 B |
-| MessagePack-CSharp 3.1.12                    | MessagePack      |  74 B |      111 ns |     248 B |   55.9 ns |       0 B |
-| protobuf-net 3.4.40                          | Protocol Buffers |  91 B |      246 ns |     184 B |    214 ns |       0 B |
-| System.Text.Json (source-generated)          | JSON             | 207 B |      707 ns |     848 B |    370 ns |       0 B |
+| CStructSharp generated `Parse` / `Serialize` | C layout         |  79 B |     16.7 ns |     184 B |    9.1 ns |       0 B |
+| FlatSharp 7.9.0 (lazy)                       | FlatBuffers      | 116 B |     31.1 ns |     240 B |   48.6 ns |       0 B |
+| MemoryPack 1.22.0                            | MemoryPack       |  86 B |     33.7 ns |     248 B |   19.8 ns |       0 B |
+| MessagePack-CSharp 4.1.2                     | MessagePack      |  74 B |     53.8 ns |     184 B |   23.0 ns |       0 B |
+| protobuf-net 3.4.68                          | Protocol Buffers |  91 B |      255 ns |     184 B |    236 ns |       0 B |
+| System.Text.Json (source-generated)          | JSON             | 207 B |      677 ns |     848 B |    375 ns |       0 B |
 
 **A record whose shape depends on its data (the `packet` layout above)**
 
 | Approach                                                               | Deserialize | Allocated | Serialize | Allocated |
 | ---------------------------------------------------------------------- | ----------: | --------: | --------: | --------: |
-| Hand-written `BinaryPrimitives`                                        |     23.4 ns |     208 B |    8.3 ns |       0 B |
-| CStructSharp generated `Parse` / `Serialize`                           |     50.2 ns |     200 B |   27.2 ns |       0 B |
-| CStructSharp runtime `Parse` + accessors / `Serialize` (`StructValue`) |      368 ns |     432 B |    245 ns |       0 B |
-| CStructSharp runtime `ReadValue<T>` / `Serialize` (mapped class)       |      531 ns |     552 B |    359 ns |     272 B |
-| CStructSharp runtime `Parse` from a `MemoryStream` + accessors         |      538 ns |     592 B |         — |         — |
+| Hand-written `BinaryPrimitives`                                        |     24.6 ns |     208 B |    8.7 ns |       0 B |
+| CStructSharp generated `Parse` / `Serialize`                           |     49.3 ns |     200 B |   28.8 ns |       0 B |
+| CStructSharp runtime `Parse` + accessors / `Serialize` (`StructValue`) |      381 ns |     432 B |    241 ns |       0 B |
+| CStructSharp runtime `Parse` from a `MemoryStream` + accessors         |      546 ns |     592 B |         — |         — |
+| CStructSharp runtime `ReadValue<T>` / `Serialize` (mapped class)       |      559 ns |     552 B |    398 ns |     272 B |
 
 <!-- comparison-benchmarks:end -->
 
