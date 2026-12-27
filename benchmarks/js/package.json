@@ -16,7 +16,7 @@
     "profile:browser": "node bench/profile-browser.mjs"
   },
   "devDependencies": {
-    "playwright": "1.65.1",
-    "tinybench": "6.2.3"
+    "playwright": "1.65.2",
+    "tinybench": "6.2.5"
   }
 }
