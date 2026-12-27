@@ -91,11 +91,11 @@ jobs:
         with:
           # An exact version skips the aka.ms redirect of dotnet-install, which points at a retired storage account (HTTP 409).
           dotnet-version: |
-            10.0.403
+            10.0.405
             8.0.426
 
       - name: Set up Node.js for documentation
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           cache: npm
@@ -330,7 +330,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up publishing Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           registry-url: https://registry.npmjs.org/
@@ -420,7 +420,7 @@ jobs:
         with:
           # An exact version skips the aka.ms redirect of dotnet-install, which points at a retired storage account (HTTP 409).
           dotnet-version: |
-            10.0.403
+            10.0.405
             8.0.426
       - name: NuGet login through Trusted Publishing
         id: nuget-login
@@ -435,7 +435,7 @@ jobs:
           dotnet nuget push "artifacts/package/CStructSharp.${VERSION}.nupkg" --api-key "${NUGET_API_KEY}" --source https://api.nuget.org/v3/index.json --skip-duplicate
           dotnet nuget push "artifacts/package/CStructSharp.${VERSION}.snupkg" --api-key "${NUGET_API_KEY}" --source https://api.nuget.org/v3/index.json --skip-duplicate
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: artifacts/pages
       - name: Deploy GitHub Pages

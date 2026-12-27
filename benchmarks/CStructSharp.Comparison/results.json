@@ -2,10 +2,10 @@
   "environment": {
     "processor": "AMD Ryzen 9 9950X",
     "os": "Windows 11",
-    "runtime": ".NET 10.0.15",
+    "runtime": ".NET 10.0.16",
     "benchmarkDotNet": "0.15.8",
     "job": "default",
-    "date": "2026-11-16"
+    "date": "2026-12-27"
   },
   "sizes": {
     "FlatBuffers": 116,
@@ -17,151 +17,151 @@
   },
   "cases": {
     "DeserializeBenchmarks.CStructSharp_GeneratedParse": {
-      "medianNanoseconds": 18.598,
+      "medianNanoseconds": 16.73,
       "allocatedBytes": 184
     },
     "DeserializeBenchmarks.CStructSharp_GeneratedView": {
-      "medianNanoseconds": 8.524,
+      "medianNanoseconds": 8.46,
       "allocatedBytes": 0
     },
     "DeserializeBenchmarks.CStructSharp_RuntimeParse": {
-      "medianNanoseconds": 363.268,
+      "medianNanoseconds": 326.149,
       "allocatedBytes": 672
     },
     "DeserializeBenchmarks.CStructSharp_RuntimeParseAccessors": {
-      "medianNanoseconds": 134.838,
+      "medianNanoseconds": 125.092,
       "allocatedBytes": 672
     },
     "DeserializeBenchmarks.CStructSharp_RuntimeReadValue": {
-      "medianNanoseconds": 32.946,
+      "medianNanoseconds": 33.261,
       "allocatedBytes": 248
     },
     "DeserializeBenchmarks.CStructSharp_RuntimeView": {
-      "medianNanoseconds": 29.604,
+      "medianNanoseconds": 28.562,
       "allocatedBytes": 0
     },
     "DeserializeBenchmarks.HandWritten_BinaryPrimitives": {
-      "medianNanoseconds": 17.78,
+      "medianNanoseconds": 17.224,
       "allocatedBytes": 248
     },
     "DeserializeBenchmarks.Kaitai_Struct": {
-      "medianNanoseconds": 152.095,
+      "medianNanoseconds": 128.406,
       "allocatedBytes": 1040
     },
     "DeserializeBenchmarks.Own_FlatSharp": {
-      "medianNanoseconds": 31.424,
+      "medianNanoseconds": 31.071,
       "allocatedBytes": 240
     },
     "DeserializeBenchmarks.Own_MemoryPack": {
-      "medianNanoseconds": 34.521,
+      "medianNanoseconds": 33.729,
       "allocatedBytes": 248
     },
     "DeserializeBenchmarks.Own_MessagePack": {
-      "medianNanoseconds": 110.852,
-      "allocatedBytes": 248
+      "medianNanoseconds": 53.769,
+      "allocatedBytes": 184
     },
     "DeserializeBenchmarks.Own_ProtobufNet": {
-      "medianNanoseconds": 245.871,
+      "medianNanoseconds": 255.247,
       "allocatedBytes": 184
     },
     "DeserializeBenchmarks.Own_SystemTextJson": {
-      "medianNanoseconds": 707.292,
+      "medianNanoseconds": 677.094,
       "allocatedBytes": 848
     },
     "DeserializeBenchmarks.Stock_BinaryReader": {
-      "medianNanoseconds": 39.325,
+      "medianNanoseconds": 39.931,
       "allocatedBytes": 248
     },
     "DeserializeBenchmarks.Stock_MarshalPtrToStructure": {
-      "medianNanoseconds": 53.275,
+      "medianNanoseconds": 54.368,
       "allocatedBytes": 128
     },
     "DeserializeBenchmarks.Stock_MemoryMarshal": {
-      "medianNanoseconds": 7.539,
+      "medianNanoseconds": 7.232,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.CStructSharp_GeneratedSerialize": {
-      "medianNanoseconds": 8.755,
+      "medianNanoseconds": 9.149,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.CStructSharp_RuntimeSerializeMapped": {
-      "medianNanoseconds": 20.901,
+      "medianNanoseconds": 21.235,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.CStructSharp_RuntimeSerializeStructValue": {
-      "medianNanoseconds": 55.414,
+      "medianNanoseconds": 58.067,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.HandWritten_BinaryPrimitives": {
-      "medianNanoseconds": 5.358,
+      "medianNanoseconds": 5.65,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.Own_FlatSharp": {
-      "medianNanoseconds": 47.031,
+      "medianNanoseconds": 48.557,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.Own_MemoryPack": {
-      "medianNanoseconds": 18.52,
+      "medianNanoseconds": 19.818,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.Own_MessagePack": {
-      "medianNanoseconds": 55.914,
+      "medianNanoseconds": 23.022,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.Own_ProtobufNet": {
-      "medianNanoseconds": 214.03,
+      "medianNanoseconds": 235.743,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.Own_SystemTextJson": {
-      "medianNanoseconds": 370.416,
+      "medianNanoseconds": 375.079,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.Stock_BinaryWriter": {
-      "medianNanoseconds": 40.191,
+      "medianNanoseconds": 42.052,
       "allocatedBytes": 0
     },
     "SerializeBenchmarks.Stock_MarshalStructureToPtr": {
-      "medianNanoseconds": 30.361,
+      "medianNanoseconds": 30.705,
       "allocatedBytes": 72
     },
     "SerializeBenchmarks.Stock_MemoryMarshal": {
-      "medianNanoseconds": 0.229,
+      "medianNanoseconds": 0.152,
       "allocatedBytes": 0
     },
     "VariableBenchmarks.Generated_Parse": {
-      "medianNanoseconds": 50.235,
+      "medianNanoseconds": 49.294,
       "allocatedBytes": 200
     },
     "VariableBenchmarks.Generated_Serialize": {
-      "medianNanoseconds": 27.249,
+      "medianNanoseconds": 28.783,
       "allocatedBytes": 0
     },
     "VariableBenchmarks.HandWritten_Read": {
-      "medianNanoseconds": 23.418,
+      "medianNanoseconds": 24.631,
       "allocatedBytes": 208
     },
     "VariableBenchmarks.HandWritten_Write": {
-      "medianNanoseconds": 8.283,
+      "medianNanoseconds": 8.727,
       "allocatedBytes": 0
     },
     "VariableBenchmarks.Runtime_Parse": {
-      "medianNanoseconds": 367.78,
+      "medianNanoseconds": 381.418,
       "allocatedBytes": 432
     },
     "VariableBenchmarks.Runtime_ParseStream": {
-      "medianNanoseconds": 537.689,
+      "medianNanoseconds": 545.65,
       "allocatedBytes": 592
     },
     "VariableBenchmarks.Runtime_ReadValueMapped": {
-      "medianNanoseconds": 531.041,
+      "medianNanoseconds": 558.563,
       "allocatedBytes": 552
     },
     "VariableBenchmarks.Runtime_SerializeMapped": {
-      "medianNanoseconds": 358.675,
+      "medianNanoseconds": 398.025,
       "allocatedBytes": 272
     },
     "VariableBenchmarks.Runtime_SerializeStructValue": {
-      "medianNanoseconds": 245.119,
+      "medianNanoseconds": 241.467,
       "allocatedBytes": 0
     }
   }
