@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@cstructsharp/app-shared": "*",
-    "@iconify-icons/vscode-icons": "^2.0.36",
+    "@iconify-icons/vscode-icons": "^2.0.37",
     "@iconify/vue": "^5.0.6",
     "@vueuse/core": "^15.1.0",
     "dockview-vue": "^8.11.1",
